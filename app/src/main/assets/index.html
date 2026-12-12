@@ -131,9 +131,9 @@
 <button class="fab" id="fab" aria-label="Add expense">+</button>
 
 <nav>
-  <button data-tab="list" class="active"><span class="ic">☰</span>Expenses</button>
-  <button data-tab="summary"><span class="ic">◔</span>Summary</button>
-  <button data-tab="settings"><span class="ic">⚙</span>Backup</button>
+  <button data-tab="list" class="active"><span class="ic">📋</span>Expenses</button>
+  <button data-tab="summary"><span class="ic">📊</span>Summary</button>
+  <button data-tab="settings"><span class="ic">💾</span>Backup</button>
 </nav>
 
 <div class="overlay" id="formOverlay">
@@ -184,7 +184,8 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var fmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 });
-  var money = function (n) { return fmt.format(Math.round(n * 100) / 100); };
+  var fmt2 = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var money = function (n) { n = Math.round(n * 100) / 100; return (n % 1 ? fmt2 : fmt).format(n); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var isoDate = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
